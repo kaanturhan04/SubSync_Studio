@@ -1,3 +1,15 @@
+# --- NVIDIA GPU DLL (Windows) ---
+# ctranslate2 cuBLAS/cuDNN'i venv icinden bulsun diye.
+# Kurulum: pip install nvidia-cublas-cu12 "nvidia-cudnn-cu12==9.*"
+import os as _os, sys as _sys, sysconfig as _sysconfig
+if _sys.platform == "win32":
+    for _lib in ("cublas", "cudnn", "cuda_nvrtc"):
+        _bin = _os.path.join(_sysconfig.get_paths()["purelib"], "nvidia", _lib, "bin")
+        if _os.path.isdir(_bin):
+            _os.environ["PATH"] = _bin + _os.pathsep + _os.environ.get("PATH", "")
+            _os.add_dll_directory(_bin)
+# --- /NVIDIA GPU DLL ---
+
 from flask import Flask, request, jsonify, send_file, render_template_string
 from functools import wraps
 import os
